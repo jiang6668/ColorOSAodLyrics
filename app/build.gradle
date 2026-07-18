@@ -13,8 +13,13 @@ android {
         versionCode 1
         versionName "0.1.0"
     }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
 }
 
 dependencies {
     compileOnly files("libs/xposed-api-stubs.jar")
+    testImplementation "junit:junit:4.13.2"
 }
