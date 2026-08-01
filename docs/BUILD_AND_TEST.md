@@ -43,3 +43,29 @@ ColorOSAodLyrics
 
 当前 APK 是原型版本，尚未在其他 ColorOS 机型验证。  
 如果启用后 SystemUI 异常，先在 LSPosed 中禁用模块并重启。
+# GM1913 Android 12 AOD Lyrics
+
+Build with Gradle 8.7:
+
+```powershell
+gradle.bat :app:testDebugUnitTest :app:assembleDebug
+powershell -ExecutionPolicy Bypass -File scripts/verify-gm1913-hook.ps1
+```
+
+Install `app/build/outputs/apk/debug/app-debug.apk`, enable the module only for
+`com.android.systemui` in LSPosed, then restart SystemUI or reboot the phone.
+
+The module reads production lyrics directly from CSLyric's tagged lyric view and
+its `handleText(String)` method. `Codex_AOD_LYRIC` remains available only for a
+diagnostic broadcast:
+
+```powershell
+adb shell am broadcast -a Codex_AOD_LYRIC --es lyric "1234567890123456789012345"
+```
+
+Open the module app to control the default-off all-day AOD override. Disabling
+the switch restores the exact previous `doze_always_on` value, including an
+originally absent key.
+
+Rollback: turn off the all-day AOD switch, disable the module in LSPosed, and
+restart SystemUI. No system APK is replaced.

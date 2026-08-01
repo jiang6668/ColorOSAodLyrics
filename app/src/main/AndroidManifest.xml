@@ -1,4 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission
+        android:name="com.codex.colorosaodlyrics.permission.CONTROL_AOD"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.codex.colorosaodlyrics.permission.CONTROL_AOD" />
+
     <application
         android:allowBackup="false"
         android:extractNativeLibs="false"
@@ -14,5 +19,14 @@
         <meta-data
             android:name="xposedminversion"
             android:value="93" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

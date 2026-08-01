@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "ColorOSAodLyrics"
 include ":app"
+include ":xposed-stubs"

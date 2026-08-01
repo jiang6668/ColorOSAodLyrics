@@ -1,4 +1,8 @@
 <resources>
-    <string name="app_name">ColorOS AOD Lyrics</string>
-    <string name="xposed_description">Show live lyrics in ColorOS AOD media panel.</string>
+    <string name="app_name">ColorOS 息屏歌词</string>
+    <string name="xposed_description">在 ColorOS 息屏媒体区域显示实时歌词</string>
+    <string name="all_day_aod">启用息屏歌词</string>
+    <string name="all_day_aod_summary">有歌词时保持息屏显示；连续 5 分钟无歌词后自动关闭</string>
+    <string name="waiting_for_systemui">正在连接 SystemUI…</string>
+    <string name="apply_failed">无法应用息屏显示设置</string>
 </resources>
