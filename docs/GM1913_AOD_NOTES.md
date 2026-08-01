@@ -1,5 +1,12 @@
 # OnePlus 7 Pro (GM1913) 适配注意事项
 
+## 实机验证 APK
+
+- 下载：[`coloros-aod-lyrics-v1.2.10-gm1913.apk`](../releases/gm1913/coloros-aod-lyrics-v1.2.10-gm1913.apk)
+- SHA-256：`CC62E92116A0816CAFF8F646BD9C4E5A8D7DA3578872532BF4296B63631FB23B`
+
+此 APK 是 GM1913 实机调试版本。安装后仍需在 LSPosed 中启用模块，并将作用域限制为 `com.android.systemui`。
+
 ## 已验证环境
 
 - 设备：OnePlus 7 Pro（GM1913）
