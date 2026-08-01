@@ -8,6 +8,23 @@
 | --- | --- |
 | ![原息屏音乐卡片](docs/assets/original-aod-style.jpg) | ![息屏歌词样式](docs/assets/aod-lyrics-style.jpg) |
 
+## v0.2.3-safe40：ColorOS 16.0.9 实机版
+
+当前推荐包：`ColorOSAodLyrics-SystemUI-MagiskModule-PME110-16.0.9.402-v0.2.3-safe40.zip`
+
+仅确认适用于 OPPO PME110、`PME110_16.0.9.402(CN01)`、SystemUI `16.99.12`（versionCode `169912`）。不同机型或系统版本不要刷入；同一个 SystemUI 版本号也不代表 APK 可以跨系统版本通用。
+
+简要注意事项：
+
+- 模块等待 `boot_completed`，再保留 40 秒操作窗口，然后挂载补丁并重启一次 SystemUI；届时短暂闪屏属于正常现象。
+- 先在系统息屏显示设置中开启音乐信息。若系统未提供开关，可确认 Secure 设置 `Setting_AodSceneMusicSwitchEnable=1`。
+- 已验证歌词来源为词幕 1.3.3 + QQ 音乐；LSPosed 作用域选择“系统界面”和“QQ 音乐”。
+- 词幕在 Android 16 上可能仍显示“未激活”，以 LSPosed 日志和实际歌词输出为准。
+- 系统升级后先禁用模块，必须重新提取并适配新版本 SystemUI，不能继续使用本包。
+- 异常时在 Magisk / KernelSU / APatch 禁用模块；也可创建 `/data/adb/modules/coloros_aod_lyrics_systemui/disable` 后重启。
+
+完整 ZIP 和 SHA256 校验见 [v0.2.3 Release](https://github.com/jiang6668/ColorOSAodLyrics/releases/tag/v0.2.3)。模块脚本源码位于 [`modules/PME110-16.0.9.402-v0.2.3-safe40`](modules/PME110-16.0.9.402-v0.2.3-safe40)。
+
 ## v0.2.2-safe 设备专用一键包
 
 # ⚠️ 只确认适用于下面这个版本，其他版本不要刷入这个 ZIP

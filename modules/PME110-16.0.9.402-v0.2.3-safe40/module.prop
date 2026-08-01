@@ -1,0 +1,6 @@
+id=coloros_aod_lyrics_systemui
+name=ColorOS AOD Lyrics SystemUI Patch Safe 40s
+version=0.2.3-safe40
+versionCode=5
+author=Codex and real-device debugging
+description=Device-only patch for OPPO PME110 / PME110_16.0.9.402(CN01). Waits 40 seconds after boot completion, then bind-mounts the patched APK.
