@@ -8,7 +8,7 @@
 | --- | --- |
 | ![原息屏音乐卡片](docs/assets/original-aod-style.jpg) | ![息屏歌词样式](docs/assets/aod-lyrics-style.jpg) |
 
-## v0.2.3-safe40：ColorOS 16.0.9 实机版
+## ColorOS 16.0.9.042 实测通过
 
 当前推荐包：`ColorOSAodLyrics-SystemUI-MagiskModule-PME110-16.0.9.402-v0.2.3-safe40.zip`
 
@@ -25,9 +25,9 @@
 
 完整 ZIP 和 SHA256 校验见 [v0.2.3 Release](https://github.com/jiang6668/ColorOSAodLyrics/releases/tag/v0.2.3)。模块脚本源码位于 [`modules/PME110-16.0.9.402-v0.2.3-safe40`](modules/PME110-16.0.9.402-v0.2.3-safe40)。
 
-## v0.2.2-safe 设备专用一键包
 
-# ⚠️ 只确认适用于下面这个版本，其他版本不要刷入这个 ZIP
+
+# ⚠️ 该版本适用于ColorOS 16.0.7.202版本，其他版本勿刷
 
 这个版本包含一个 Magisk / KernelSU / APatch 一键刷入包：
 
@@ -54,35 +54,42 @@ v0.2.0 的 ZIP 由 Windows 打包，目录分隔符在手机上被识别成反�
 | SystemUI APK SHA256 | 50049b655f1c35c534d5d1814358c714a50145b7bb3f36216bd96bc89fcc36e1 |
 | 一键包 SHA256 | 458b9a6918470265b6582a7239eceb839debadd7e067ca7e46fbebbed15c3ab7 |
 
-如果你的机型、系统版本、SystemUI 版本任意一项不同，请不要刷 v0.2.2-safe 的一键包。请看 v0.1.0 的 LSPosed 原型和源码，自行适配、编译、测试。
+如果你的机型、系统版本、SystemUI 版本任意一项不同，请不要刷一键包。请看 v0.1.0 的 LSPosed 原型和源码，自行适配、编译、测试。
 
-## v0.2.2-safe 一键包实现效果
+## 一加 7 Pro coloros12版本适用
 
-- 息屏音乐卡片显示实时歌词。
-- 歌词可以随播放进度自动刷新。
-- 隐藏专辑图、QQ 音乐图标、小频谱图标、引导图标、歌手行。
-- 保留最多 2 行歌词显示。
-- 使用 3 行高度避免两行歌词上沿被裁切。
-- 不依赖 LSPosed。
-- 不需要安装本仓库的 LSPosed APK。
+一加 7 Pro (GM1913) 专属机型 (ColorOS 12 / feature/gm1913-aod 分支)
+适用于一加 7 Pro（OnePlus 7 Pro）刷入 ColorOS 12 系统的机型。
 
-## 启动时的正常现象
+📱 机型档案与技术规范
+品牌机型：一加 7 Pro (OnePlus 7 Pro)
+设备代号：GM1913
+系统固件：ColorOS 12 / ColorOS 12.1 (Android 12)
+存放分支：feature/gm1913-aod
+** Hook 核心类**：com.oplusos.systemui.aod.aodclock.off.media.AodMediaLayout
+🔹 v1.2.10-gm1913 (一加 7 Pro ColorOS 12 专属版)
+实现特性：
+复用系统原生 AodMediaLayout 媒体组件与色彩基线；
+监听词幕（CSLyric）Lyric_Data 广播实现动态歌词刷新；
+智能换行格式化（单行 1-12 字，双行 13-24 字，超长 24 字自动显示单字符省略号 ...）；
+遵循原生 AOD 根布局漂移规则实现防烧屏（不独立漂移，避免错位）。
+下载资源：
+📦 coloros-aod-lyrics-v1.2.10-gm1913.apk (119.14 KB)
+分支目录在线浏览：feature/gm1913-aod/releases/gm1913
+使用指南：
+安装 APK；
+在 LSPosed 管理器中启用模块，作用域选中 系统界面 (com.android.systemui)；
+重启 SystemUI 或重启手机；
+配合 词幕 1.3.3 / CSLyric 发送歌词广播即可在息屏时显示歌词。
 
-刷入 v0.2.2-safe 后，手机进系统约 20 多秒时会黑屏/闪屏一次，这是模块在系统启动完成后主动重启 SystemUI，用来从官方界面切换到歌词补丁界面。只要之后能正常进入桌面、锁屏和息屏显示，这不是设备故障。
 
-## 歌词测试环境
+## 歌词测试环境与复原
 
 当前实机验证的歌词来源环境是 QQ 音乐 14.11.0.8 旧版 + 词幕 1.3.3。更高版本 QQ 音乐和其他音乐 App 暂未测试，可能需要其他玩家继续验证或适配。
 
-## v0.2.2-safe 使用方法
-
-1. 确认你的设备信息和上表完全一致。
-2. 下载 `ColorOSAodLyrics-SystemUI-MagiskModule-device-v0.2.2-safe.zip`。
-3. 在 Magisk / KernelSU / APatch 里刷入这个 ZIP。
-4. 重启手机。
-5. 播放音乐，进入息屏显示。
-
 如果刷入后 SystemUI 异常、黑屏或无法正常解锁，请从 Recovery、模块管理器安全模式，或 `/data/adb/modules` 删除模块。
+
+
 
 ## v0.1.0 通用原型
 
@@ -104,4 +111,4 @@ v0.1.0 是 LSPosed 模块原型，适合其他 ColorOS 玩家研究和自行适�
 
 ## 致谢
 
-这个原型由 Codex 和实机调试共同整理。欢迎其他 ColorOS 玩家继续改进、适配更多机型。
+这个原型由 Codex 和实机调试，由Gemini整理。欢迎其他 ColorOS 玩家继续改进、适配更多机型。
