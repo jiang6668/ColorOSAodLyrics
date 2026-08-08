@@ -59,7 +59,9 @@ v0.2.0 的 ZIP 由 Windows 打包，目录分隔符在手机上被识别成反�
 ## 一加 7 Pro coloros12版本适用
 
 一加 7 Pro (GM1913) 专属机型 (ColorOS 12 / feature/gm1913-aod 分支)
-适用于一加 7 Pro（OnePlus 7 Pro）刷入 ColorOS 12 系统的机型。
+适用于一加 7 Pro（OnePlus 7 Pro）刷入 ColorOS 12 系统的机型。apk链接
+
+https://github.com/jiang6668/ColorOSAodLyrics/tree/feature/gm1913-aod/releases/gm1913
 
 📱 机型档案与技术规范
 品牌机型：一加 7 Pro (OnePlus 7 Pro)
